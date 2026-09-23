@@ -20,13 +20,13 @@ Event Holders are organizers or individuals responsible for hosting events in Ne
 
 Administrators are responsible for overseeing the platform and maintaining the quality and security of its content and users. They can monitor public event data ingestion pipelines, review reported content, moderate comments, posts, and images, and manage user accounts that repeatedly violate platform guidelines or publish spam.
 
-## Epics
+## Epic
 
-### Account Registration & Management - User & Event Holder & Administrator
+### <u>Account Registration & Management - User & Event Holder & Administrator</u>
 
 Users and Event Holders can create accounts using a unique email and password, while Administrator accounts are created through an authorized administrative process. 
 
-Users can choose a display name and a unique handle to identify themselves. 
+Users/event holders can choose a display name and a unique handle to identify themselves. 
 
 Registered users can log in, reset their passwords, and manage their profiles according to their roles.
 
@@ -36,80 +36,72 @@ Registered users can log in, reset their passwords, and manage their profiles ac
 
 * As a user, I want to choose a display name and a unique handle so that other users can identify and find me.
 
-* As an event holder, I want to create an organizer account using my email and password so that I can manage my event listings and community engagement.
-
-* As an administrator, I want to create or provision administrator accounts so that administrative access is restricted to authorized personnel.
-
 * As a user, I want to log into my account using my email and password so that I can access my saved events and personal plans.
-
-* As an event holder, I want to log into my account using my email and password so that I can manage my event listings and community engagement.
-
-* As an administrator, I want to log into my account using my email and password so that I can manage the platform.
-
-* As a user or event holder, I want to reset my password through my registered email so that I can regain access to my account.
 
 * As a user, I want to edit my profile information so that I can keep my account up to date.
 
+* As an event holder, I want to create a business account using my email and password so that I can manage my event listings and community engagement.
+
+* As an event holder, I want to log into my account using my email and password so that I can manage my event listings and community engagement.
+
 * As an event holder, I want to edit my organizer profile so that users can view accurate information.
 
-#### Acceptance Criteria
+* As a user or event holder, I want to reset my password through my registered email so that I can regain access to my account.
 
-* Users and Event Holders can register with a unique email and valid password.
+* As an administrator, I want to create or provision administrator accounts so that administrative access is restricted to authorized personnel.
 
-* Display names do not need to be unique, while handles must be unique.
+* As an administrator, I want to log into my account using my email and password so that I can manage the platform.
 
-* Users can log in using their registered email and password.
-
-* After successful login, users are directed to the appropriate role-specific dashboard.
-
-* Invalid login credentials result in a secure error message.
-
-* Users and Event Holders can reset their passwords through their registered email.
-
-* Users can search for other users using their unique handles.
-
-* Users and Event Holders can update their profile information.
-
-* Each account can only access functionality authorized for its role.
-
-* Unauthorized users cannot access administrative functions.
-
-#### Definition of Done
-
-* Design Reviewed
-* Code completed
-
-  * Code is written in a standard format
-  * All functions and classes are documented using docstrings
-  * Code is committed and pushed to its own branch
-  * Code is merged into the main branch through a pull request
-* Tested
-
-  * Unit tested
-  * Integration tested
-  * 95% code coverage
-  * All tests pass
-* Zero known defects
-* Acceptance tested
-* Live on production servers
-
-
-### Event Discovery, Search, and AI Exploration - User
+### <u>Event Discovery, Search, and AI Exploration - User</u>
 
 Users can discover and search for NYC events using filters such as custom date ranges, categories, boroughs, and budget. Users can also use natural-language prompts to generate structured filters and view event details through list, calendar, and map views.
 
-### Personal Planning - User
+#### User Stories
+
+* As a user, I want to filter events by custom date ranges, categories, NYC boroughs, and budget so I can find relevant activities quickly.
+
+* As a user, I want to use natural-language text prompts (e.g., "What art events are happening in Brooklyn this weekend?") to generate structured filters automatically.
+
+* As a user, I want to view event details—including times, descriptions, and external links—across list, calendar, and map views.
+
+### <u>Personal Planning - User</u>
 
 Users can save favorite events and organize them into custom, re-orderable personal event plans. Users can update or remove events from their personal plans as their schedules change.
 
-### Social Connection - User
+#### User Stories
+
+* As a user, I want to save favorite events and organize them into custom, re-orderable personal event plans (e.g., "My NYC Weekend").
+
+* As a user, I want to update or delete items within my personal plans as my schedule changes.
+
+* As a user, I want to connect and communicate with other users who are interested in attending the same or similar events together.
+
+### <u>Social Connection - User</u>
 
 Users can connect and communicate with other users who are interested in attending the same or similar events. Users can control their visibility through privacy settings and communicate through connection requests and messages.
 
-### Event Management & Engagement - Event Holder
+#### User Stories
+
+* As a user, I want to connect and communicate with other users who are interested in attending the same or similar events together.
+
+### <u>Event Management & Engagement - Event Holder</u>
 
 Event Holders can create, edit, update, and remove event listings. They can also view attendee interest and publish event updates or announcements to users tracking their events.
 
-### System Moderation and Content Oversight - Admin
+#### User Stories
+
+* As an event holder, I want to create, edit, and update event listings—including descriptions, dates, locations, and ticketing links—to keep attendees informed.
+
+* As an event holder, I want to view attendee interest and engage with the community by publishing any relevant updates about my events.
+
+### <u>System Moderation and Content Oversight - Admin</u>
 
 Administrators can monitor public event data ingestion pipelines from NYC OpenData sources, review reported content, moderate inappropriate posts, comments, and images, and manage user accounts that repeatedly violate platform guidelines.
+
+#### User Stories
+
+* As an administrator, I want to monitor and manage public event data ingestion pipelines from NYC OpenData sources.
+
+* As an administrator, I want to review reported comments, posts, or images flagged by users and take appropriate moderation actions.
+
+* As an administrator, I want to manage user accounts and restrict access for accounts repeatedly violating platform guidelines or publishing spam.
