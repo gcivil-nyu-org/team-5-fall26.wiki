@@ -1,1 +1,1 @@
-should include 1 Sequence Diagram & illustration
+should include 1 Sequence Diagram, its illustration, system Components and reasons why use this (diagram catagory?)
