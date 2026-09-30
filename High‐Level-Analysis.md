@@ -1,5 +1,3 @@
-# High-Level Analysis
-
 ## High-Level Context Diagram
 
 <div align="center">
