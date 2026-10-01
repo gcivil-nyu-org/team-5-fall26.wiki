@@ -1,5 +1,4 @@
-should include at least 1 sequence diagram, and any text that would make it easier to understand. 
-
+# Browsing Events - User
 ```mermaid
 sequenceDiagram
     autonumber
@@ -49,7 +48,13 @@ sequenceDiagram
 
     UI-->>User: Display event listings
 ```
+### Core Mechanism (Asynchronous Data Sync): 
+The system pulls data from the NYC Open Data API via an hourly Cron Job. It uses incremental synchronization strategy by comparing local records with the API data, writing only the newly inserted and updated records back to SQLite. This avoids full overwrites and improves efficiency.
 
+### User Browsing Flow: 
+When a user opens the landing page, the Frontend sends a GET/ request. Django queries SQLite for the newest events, renders them into an HTML page, and returns it to the Frontend for display.
+
+# Searching Events - User
 ```mermaid
 sequenceDiagram
     autonumber
@@ -91,3 +96,16 @@ sequenceDiagram
     deactivate Backend
     UI-->>User: Display refined event listings
 ```
+### Core Mechanism (Two-Stage Retrieval): Supports combined queries of keywords and multiple filters.
+* **Stage 1 (Keyword):** The user submits a keyword. The Frontend sends GET/events?search={keyword}, and the backend executes a matching query in SQLite.
+
+* **Stage 2 (Filters):** The user selects filters (date, category, etc.). The Frontend sends a new request with combined parameters GET/events?search={keyword}&filters={...}. The backend executes a joint query and returns the refined results.
+
+# Why we use UML
+### Why we chose Sequence Diagrams:
+Sequence diagrams clearly show the time order of actions between components (Frontend, Django, SQLite, External API). They show the difference between user requests and background Cron Jobs. They also help the team agree on API paths and JSON data before coding.
+
+### Why we did not choose other UML diagrams:
+* **Class Diagram**: In High Level Design, data fields are not final. Drawing it now might limit future changes.
+
+* **Activity Diagram:** The data comparison logic in Figure 1 is simple enough for now. If the logic gets complex later (like handling API data conflicts), we will add an Activity Diagram in the next Sprint.
