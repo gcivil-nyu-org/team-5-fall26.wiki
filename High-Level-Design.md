@@ -1,47 +1,93 @@
 should include at least 1 sequence diagram, and any text that would make it easier to understand. 
 
 ```mermaid
-
 sequenceDiagram
+    autonumber
+
     actor User
-    participant UI as Event Explorer UI
-    participant API as Event Search API
-    participant NLP as NLP / Filter Service
-    participant DB as Event Database
+    participant UI as Frontend
+    participant Backend as Django Backend
+    participant DB as SQLite Database
+    participant NYC as NYC Open Data API
 
-    User->>UI: Enter search / filters
+    %% =====================================================
+    %% Hourly synchronization with NYC Open Data
+    %% =====================================================
+    loop Every hour
+        Backend->>NYC: Request event data
+        activate NYC
+        NYC-->>Backend: Return events (JSON)
+        deactivate NYC
 
-    alt Natural language search
-        User->>UI: "Art events in Brooklyn this weekend"
-        UI->>API: Send natural-language query
-        API->>NLP: Parse query
-        NLP-->>API: Structured filters
-        Note over NLP,API: category=Art<br/>borough=Brooklyn<br/>date=this weekend
-    else Manual filters
-        User->>UI: Select date, category, borough, budget
-        UI->>API: Send structured filters
+        Backend->>DB: Query existing events
+        activate DB
+        DB-->>Backend: Existing event records
+        deactivate DB
+
+        Backend->>Backend: Compare API data with existing events
+
+        Backend->>DB: Insert new events / update changed events
+        activate DB
+        DB-->>Backend: Save confirmed
+        deactivate DB
     end
 
-    API->>DB: Search events using filters
-    DB-->>API: Matching events
-    API-->>UI: Return event results
+    %% =====================================================
+    %% User visits landing page
+    %% =====================================================
+    User->>UI: Open landing page
+    UI->>Backend: GET /
+    activate Backend
 
-    alt List view
-        User->>UI: Select List View
-        UI-->>User: Display event list
-    else Calendar view
-        User->>UI: Select Calendar View
-        UI-->>User: Display events on calendar
-    else Map view
-        User->>UI: Select Map View
-        UI-->>User: Display events on map
-    end
+    Backend->>DB: Get newest events
+    activate DB
+    DB-->>Backend: Event records
+    deactivate DB
 
-    User->>UI: Select an event
-    UI->>API: Request event details
-    API->>DB: Get event details
-    DB-->>API: Event details
-    API-->>UI: Return details
-    UI-->>User: Show time, description, external link
+    Backend-->>UI: HTML page with events
+    deactivate Backend
 
+    UI-->>User: Display event listings
+```
+
+```mermaid
+sequenceDiagram
+    autonumber
+
+    actor User
+    participant UI as Frontend
+    participant Backend as Django Backend
+    participant DB as SQLite Database
+
+    %% =====================================================
+    %% User searches by keyword
+    %% =====================================================
+    User->>UI: Enter keyword and submit search
+    UI->>Backend: GET /events?search={keyword}
+    activate Backend
+
+    Backend->>DB: Query events matching keyword
+    activate DB
+    DB-->>Backend: Matching events
+    deactivate DB
+
+    Backend-->>UI: Search results
+    deactivate Backend
+    UI-->>User: Display matching events
+
+    %% =====================================================
+    %% User refines search using filters
+    %% =====================================================
+    User->>UI: Select filters (date, category, location, etc.)
+    UI->>Backend: GET /events?search={keyword}&filters={...}
+    activate Backend
+
+    Backend->>DB: Query events using keyword + filters
+    activate DB
+    DB-->>Backend: Filtered event results
+    deactivate DB
+
+    Backend-->>UI: Filtered search results
+    deactivate Backend
+    UI-->>User: Display refined event listings
 ```
