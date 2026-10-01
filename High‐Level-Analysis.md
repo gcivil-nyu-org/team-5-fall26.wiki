@@ -1,7 +1,9 @@
 ## High-Level Context Diagram
 
 <div align="center">
-  <img width="800" alt="High-Level Context Diagram" src="https://github.com/user-attachments/assets/822f8d95-cccb-4586-a24d-d97eb5c2efd0" />
+ 
+<img width="743" height="901" alt="HLCD" src="https://github.com/user-attachments/assets/4ca11efe-1b7e-487d-9bc1-cac31a8add45" />
+
 </div>
 
 ## User Personas
